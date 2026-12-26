@@ -20,9 +20,6 @@ export DOCKER_CLI_HINTS=false
 # editor
 export EDITOR=vim
 
-# grep defaults
-export GREP_OPTIONS="--color -I --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.metadata --exclude=.DS_Store"
-
 # Don't clear the screen after quitting a manual page
 export MANPAGER="less -X"
 
@@ -41,9 +38,6 @@ export STEAMPIPE_UPDATE_CHECK=false
 # Use UTF-8
 #export LANG="en_NZ"
 #export LC_ALL="en_NZ.UTF-8"
-
-# terraform
-export TFENV_AUTO_INSTALL=false
 
 # Custom LS_COLORS for vscode terminal
 if [[ "$TERM_PROGRAM" = "vscode" ]] ; then

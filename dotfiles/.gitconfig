@@ -143,26 +143,9 @@
     unstage = reset
 
     # cleaning
-    # delete local branches whose work is already in main or master (local or origin)
-    # keeps main, master, checked out branches and any branch with unmerged work
-    # squash and rebase merges create new commits, so look for a commit in main or
-    # master that merging the branch into would not change
-    clean-branches = "!f() { \
-        git fetch -avp ; \
-        git for-each-ref --format='%(if)%(worktreepath)%(then)%(else)%(refname:lstrip=2)%(end)' refs/heads | \
-        grep -vxE 'main|master|' | while read -r b; do \
-            for t in heads/main heads/master remotes/origin/main remotes/origin/master; do \
-                base=$(git merge-base refs/$t refs/heads/$b 2>/dev/null) || continue ; \
-                if git merge-base --is-ancestor refs/heads/$b refs/$t || \
-                    git diff-tree -r -z --name-only --no-renames $base refs/heads/$b | \
-                    xargs -0 -r git --literal-pathspecs rev-list --first-parent $base..refs/$t -- | \
-                    while read -r c; do \
-                        [ \"$(git merge-tree --write-tree $c refs/heads/$b 2>/dev/null)\" = \"$(git rev-parse $c^{tree})\" ] && echo merged && break ; \
-                    done | grep -q merged; \
-                then git branch -D -- $b ; break ; fi ; \
-            done ; \
-        done ; \
-    }; f"
+    # delete all local branches except main, master and any that are checked out
+    # this includes branches with unmerged work
+    clean-branches = "!f() { git branch | grep -vE '^[*+]|^ +(main|master)$' | xargs -r git branch -D ; git fetch -avp ; }; f"
     cb = clean-branches
 
     # diff/merge tool

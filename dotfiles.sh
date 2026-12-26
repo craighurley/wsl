@@ -36,13 +36,15 @@ while IFS= read -r -d '' src; do
     if [[ -e "${dest}" || -L "${dest}" ]]; then
         backup="${BACKUP_DIR}/${rel}.${STAMP}"
         mkdir -p "$(dirname "${backup}")"
-        cp -Lp "${dest}" "${backup}"
+        # -P backs up a symlink as a link, so a broken one does not abort the run
+        cp -Pp "${dest}" "${backup}"
         log "backed up ${dest} -> ${backup}"
         backed_up=$((backed_up + 1))
     fi
 
     mkdir -p "$(dirname "${dest}")"
-    cp -p "${src}" "${dest}"
+    # Replace a symlink rather than writing through it to its target.
+    cp -p --remove-destination "${src}" "${dest}"
     log "installed ${rel}"
     copied=$((copied + 1))
 done < <(find "${DOTFILES_DIR}" -type f -print0)

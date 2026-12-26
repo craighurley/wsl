@@ -75,6 +75,11 @@ function git-sync() {
             continue
         fi
 
+        if ! git -C "$dir" rev-parse --verify --quiet '@{u}' >/dev/null 2>&1; then
+            echo "    no upstream, skipping"
+            continue
+        fi
+
         uncommitted=$(git -C "$dir" status --porcelain)
         unpushed=$(git -C "$dir" log --oneline @{u}..HEAD 2>/dev/null || true)
         incoming=$(git -C "$dir" log --oneline HEAD..@{u} 2>/dev/null || true)

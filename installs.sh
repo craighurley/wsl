@@ -8,6 +8,9 @@ TERRAFORM_VERSION="1.15.8"
 
 echo "${SCRIPT_NAME} starting."
 
+# npm installs into the current directory, and the packages belong in ~/node_modules
+cd ~
+
 # Ask for the administrator password upfront
 sudo -v
 
@@ -21,6 +24,7 @@ sudo apt install -y awscli \
                     dnsutils \
                     gitleaks \
                     hurl \
+                    idle \
                     jq \
                     make \
                     ncat \
@@ -59,7 +63,7 @@ curl -sSfL https://astral.sh/uv/install.sh | sh
 
 # terraform
 curl -sSfL "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip" -o "terraform.zip"
-unzip terraform.zip terraform -d ~/.local/bin/
+unzip -o terraform.zip terraform -d ~/.local/bin/
 chmod 544 ~/.local/bin/terraform
 rm terraform.zip
 

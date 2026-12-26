@@ -5,20 +5,20 @@ alias ..="cd .."
 alias c="clear"
 alias e="exit"
 alias g="git"
-alias grep='command grep -I'
+alias grep='command grep --color=auto -I --exclude-dir=.git --exclude-dir=.svn --exclude-dir=.metadata --exclude=.DS_Store'
 if [[ $(echo $SHELL | grep zsh) ]] ; then
     alias history="history -i"
     alias h="history -i"
 elif [[ $(echo $SHELL | grep bash) ]] ; then
     alias h="history"
 fi
-alias idle="python -m idlelib.idle"
+alias idle="python3 -m idlelib.idle"
 alias j="jobs"
 alias l="ls -lhF --group-directories-first --color"
 alias ll="ls -lhFA --group-directories-first --color"
 alias ls="command ls -h --group-directories-first --color"
 alias lsof='command lsof -n -P'
-alias pstree='command pstree -g 3'
+alias pstree='command pstree -U'
 alias tcpdump="command tcpdump -nn"
 alias v="vim"
 alias vi="vim"

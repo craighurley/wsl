@@ -10,7 +10,7 @@ $git_commit\
 $git_state\
 $git_status\
 $python\
-${custom.tfenv}\
+$terraform\
 $aws\
 $directory\
 $line_break\
@@ -73,13 +73,12 @@ detect_folders = ['']
 #format = '[($virtualenv)]($style) [|](bright-black) '
 format = '[(${version} )(\($virtualenv\))]($style) [|](bright-black) '
 
-[custom.tfenv]
-#disabled = true
-command = "tfenv version-name"
+[terraform]
 detect_extensions = ['tf', 'tfplan', 'tfstate']
 detect_folders = ['.terraform']
 style = 'purple'
-format = '[$output]($style) [|](bright-black) '
+version_format = '${raw}'
+format = '[$version]($style) [|](bright-black) '
 
 [aws]
 disabled = false

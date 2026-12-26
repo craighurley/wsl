@@ -8,6 +8,8 @@ To install Ubuntu in WSL, run the following command in _PowerShell_ and follow t
 wsl --install -d Ubuntu
 ```
 
+Ubuntu 26.04 or later is required, earlier releases do not package everything `installs.sh` needs.
+
 Open a WSL terminal and clone this repo:
 
 ```

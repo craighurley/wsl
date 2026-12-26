@@ -143,8 +143,8 @@
     unstage = reset
 
     # cleaning
-    clean-branches = "!f() { git branch | grep -vE '(^ +main|master)$|^[*+]' | xargs git branch -D ; git fetch -avp ; }; f"
-    cb = "!f() { git branch | grep -vE '(^ +main|master)$|^[*+]' | xargs git branch -D ; git fetch -avp ; }; f"
+    clean-branches = "!f() { git branch | grep -vE '^[*+]|^ +(main|master)$' | xargs git branch -D ; git fetch -avp ; }; f"
+    cb = "!f() { git branch | grep -vE '^[*+]|^ +(main|master)$' | xargs git branch -D ; git fetch -avp ; }; f"
 
     # diff/merge tool
     dt = difftool

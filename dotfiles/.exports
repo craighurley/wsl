@@ -1,12 +1,14 @@
 # history
+# HISTFILE is not exported: a child bash would inherit it and truncate the zsh history
 if [[ $(echo $SHELL | grep zsh) ]] ; then
-    export HISTFILE=~/.zsh_history
+    HISTFILE=~/.zsh_history
     export HISTTIMEFORMAT="[%F %T] "
 elif [[ $(echo $SHELL | grep bash) ]] ; then
-    export HISTFILE=~/.bash_history
+    HISTFILE=~/.bash_history
     export HISTTIMEFORMAT="%Y-%m-%d %T "
 fi
 export HISTSIZE=10000
+SAVEHIST=$HISTSIZE
 export HISTFILESIZE=$HISTSIZE
 export HISTCONTROL=ignoreboth:erasedups
 export HISTIGNORE="clear:c:history:h:exit:e"

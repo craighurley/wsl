@@ -42,7 +42,7 @@ export NVM_DIR="$HOME/.nvm"
 # shellcheck disable=SC1091
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
-nvm install node
+nvm install --lts
 
 npm install --omit=dev @commitlint/cli @commitlint/config-conventional
 npm install --omit=dev @github/copilot

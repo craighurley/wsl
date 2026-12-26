@@ -143,8 +143,10 @@
     unstage = reset
 
     # cleaning
-    clean-branches = "!f() { git branch | grep -vE '(master$|^\\*)' | xargs git branch -D ; git fetch -avp ; }; f"
-    cb = "!f() { git branch | grep -vE '(master$|^\\*)' | xargs git branch -D ; git fetch -avp ; }; f"
+    # delete all local branches except main, master and any that are checked out
+    # this includes branches with unmerged work
+    clean-branches = "!f() { git branch | grep -vE '^[*+]|^ +(main|master)$' | xargs -r git branch -D ; git fetch -avp ; }; f"
+    cb = clean-branches
 
     # diff/merge tool
     dt = difftool

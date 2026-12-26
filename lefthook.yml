@@ -9,8 +9,9 @@ pre-commit:
     - name: prettier
       run: npx prettier --write {staged_files}
       glob: "*.{js,json,md,yml,yaml}"
+      stage_fixed: true
     - name: gitleaks
-      run: gitleaks git --pre-commit --staged
+      run: gitleaks protect --staged
 
 commit-msg:
   commands:
